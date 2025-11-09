@@ -7,4 +7,5 @@ urlpatterns = [
     path('', include('institution.urls', namespace='institution')),
     path('gov/', include('government.urls', namespace='government')),
     path('accounts/', include('django.contrib.auth.urls')),
+    path('api/auth/', include('authentication.auth_urls')),
 ]

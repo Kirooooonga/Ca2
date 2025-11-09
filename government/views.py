@@ -5,6 +5,27 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import Business
 from .forms import BusinessForm, InstitutionCreateForm
 from core.models import Institution, AuditLog
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+import json
+from django.contrib.auth import authenticate, login
+
+@csrf_exempt
+def government_login(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        username = data.get('username')
+        password = data.get('password')
+
+        user = authenticate(username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return JsonResponse({'message': 'Login successful', 'username': user.username})
+        else:
+            return JsonResponse({'error': 'Invalid credentials'}, status=401)
+
+    return JsonResponse({'error': 'Only POST method allowed'}, status=405)
+
 
 def is_government_user(user):
     """

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Government Portal — CredAuth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/government.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-sky-700 via-slate-700 to-gray-800 text-white">
+  <div class="max-w-7xl mx-auto p-6">
+    <header class="flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold">Government Portal</h1>
+        <p class="small-muted">Admin — verify institutions and companies</p>
+      </div>
+      <div class="flex gap-3">
+        <button id="backBtn" class="btn-ghost">← Back</button>
+        <button id="forwardBtn" class="btn-ghost">Forward →</button>
+        <button id="logoutBtn" class="btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <section class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="card lg:col-span-2">
+        <div class="flex justify-between">
+          <h2 class="font-semibold">Registered Institutions</h2>
+          <input id="filter" class="px-3 py-2 rounded bg-white/5" placeholder="Filter by name or code" />
+        </div>
+
+        <div class="mt-4 table-scroll">
+          <table class="w-full text-left">
+            <thead class="small-muted text-sm"><tr><th>#</th><th>Name</th><th>Code</th><th>Verified</th><th>Action</th></tr></thead>
+            <tbody id="instList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 class="font-semibold">Government Actions</h3>
+        <div class="mt-3 space-y-3">
+          <button class="w-full btn-ghost" id="verifySelected">Verify Selected</button>
+          <button class="w-full btn-ghost">Create Institution</button>
+          <button class="w-full btn-ghost">Export Report</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="mt-6 small-muted">Use Verify Selected to approve institutions; connect the verifySelected button to endpoint /api/gov/verify etc.</footer>
+  </div>
+</body>
+</html>

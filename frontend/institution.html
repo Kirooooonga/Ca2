@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Institution Portal — CredAuth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/institution.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-700 to-cyan-500 text-white">
+  <div class="max-w-7xl mx-auto p-6">
+    <header class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold">Institution Portal</h1>
+        <p class="small-muted">Add & manage certificates</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="backBtn" class="btn-ghost">← Back</button>
+        <button id="forwardBtn" class="btn-ghost">Forward →</button>
+        <button id="logoutBtn" class="btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <section class="mt-8 grid lg:grid-cols-3 gap-6">
+      <div class="card lg:col-span-2">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold">Certificates</h2>
+          <button id="addCert" class="btn-ghost">+ Add Certificate</button>
+        </div>
+
+        <div class="mt-4 table-scroll">
+          <table class="w-full text-left">
+            <thead class="small-muted text-sm"><tr><th>ID</th><th>Owner</th><th>Degree</th><th>Date</th><th></th></tr></thead>
+            <tbody id="certTable">
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 class="font-semibold">Institution Controls</h3>
+        <div class="mt-4 space-y-3">
+          <button class="w-full btn-ghost">Import CSV</button>
+          <button class="w-full btn-ghost">Bulk Verify</button>
+          <button class="w-full btn-ghost" id="openAudit">Audit Logs</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="mt-8 small-muted">Use the Add Certificate flow to insert fake/demo records — connect to your API in js/institution.js</footer>
+  </div>
+</body>
+</html>

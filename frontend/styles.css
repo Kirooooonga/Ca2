@@ -1,0 +1,20 @@
+/* styles.css - tiny global polish */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root{
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Poppins',sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 18px;
+  backdrop-filter: blur(6px);
+}
+.small-muted { font-size:0.9rem; color:rgba(255,255,255,0.75) }
+.table-scroll { max-height: 360px; overflow:auto; }
+.btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.06); padding:8px 12px; border-radius:8px; }

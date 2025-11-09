@@ -1,5 +1,4 @@
 from django import forms
-# reuse CertificateForm from core if present; fallback local simplified form
 try:
     from core.forms import CertificateForm as CoreCertificateForm
     CertificateForm = CoreCertificateForm

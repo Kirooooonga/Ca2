@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CredAuth — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/dashboard.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-700 via-purple-600 to-pink-500 text-white">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-72 p-6 hidden md:block">
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold">CredAuth</h2>
+        <p class="text-sm opacity-80">Verification Portal</p>
+      </div>
+
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="block py-3 px-4 rounded-lg bg-white/10">Dashboard</a>
+        <a href="institution.html" class="block py-3 px-4 rounded-lg hover:bg-white/5">Institution</a>
+        <a href="company_hr.html" class="block py-3 px-4 rounded-lg hover:bg-white/5">Company / HR</a>
+        <a href="government.html" class="block py-3 px-4 rounded-lg hover:bg-white/5">Government</a>
+        <a href="owner.html" class="block py-3 px-4 rounded-lg hover:bg-white/5">Owner</a>
+      </nav>
+
+      <div class="mt-8">
+        <button id="logoutBtnSidebar" class="w-full btn-ghost text-white">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6">
+      <header class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-semibold">Welcome back</h1>
+          <p class="small-muted">Central dashboard — choose a portal below</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="backBtn" class="px-3 py-2 btn-ghost">← Back</button>
+          <button id="forwardBtn" class="px-3 py-2 btn-ghost">Forward →</button>
+          <div class="px-4 py-2 card text-gray-200">
+            <div class="text-xs small-muted">Signed in as</div>
+            <div id="whoami" class="font-semibold">Guest</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="mt-8 grid gap-6 lg:grid-cols-3">
+        <!-- Statistics big -->
+        <div class="card lg:col-span-2">
+          <div class="flex justify-between items-start">
+            <div>
+              <h2 class="text-2xl font-bold">Overview</h2>
+              <p class="small-muted">Recent activity & quick actions</p>
+            </div>
+
+            <div class="flex gap-2">
+              <button class="btn-ghost" id="refreshBtn">Refresh</button>
+              <button class="btn-ghost" id="newReq">New Request</button>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 card">
+              <div class="text-sm small-muted">Verification Requests</div>
+              <div class="text-2xl font-semibold" id="stat-requests">—</div>
+            </div>
+            <div class="p-4 card">
+              <div class="text-sm small-muted">Confirmed</div>
+              <div class="text-2xl font-semibold" id="stat-confirmed">—</div>
+            </div>
+            <div class="p-4 card">
+              <div class="text-sm small-muted">Institutions</div>
+              <div class="text-2xl font-semibold" id="stat-insts">—</div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <h3 class="font-semibold mb-3">Recent Requests</h3>
+            <div class="table-scroll card">
+              <table class="w-full text-left">
+                <thead class="text-sm small-muted">
+                  <tr><th>ID</th><th>Owner</th><th>Type</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="recentRequests">
+                  <!-- JS will add rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick access -->
+        <aside class="card">
+          <h3 class="font-semibold">Quick Access</h3>
+          <div class="mt-3 space-y-3">
+            <a href="institution.html" class="block p-3 rounded bg-white/5">Open Institution Portal</a>
+            <a href="company_hr.html" class="block p-3 rounded bg-white/5">Open Company / HR Portal</a>
+            <a href="government.html" class="block p-3 rounded bg-white/5">Open Government Portal</a>
+            <a href="owner.html" class="block p-3 rounded bg-white/5">Open Owner Portal</a>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="mt-10 text-sm small-muted">© 2025 CredAuth — Secure verification</footer>
+    </main>
+  </div>
+
+  <script>
+    // small inline safety: store role from login flow (if present)
+    if (!localStorage.getItem('credauth_role')) {
+      localStorage.setItem('credauth_role', 'guest');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Owner Portal — CredAuth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/owner.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-600 via-orange-500 to-yellow-400 text-white">
+  <div class="max-w-5xl mx-auto p-6">
+    <header class="flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold">Owner Dashboard</h1>
+        <p class="small-muted">View verified credentials and history</p>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="backBtn" class="btn-ghost">← Back</button>
+        <button id="forwardBtn" class="btn-ghost">Forward →</button>
+        <button id="logoutBtn" class="btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <section class="mt-8 grid grid-cols-1 gap-6">
+      <div class="card">
+        <h2 class="font-semibold">Your Verified Credentials</h2>
+        <div class="mt-4 table-scroll">
+          <table class="w-full">
+            <thead class="small-muted text-sm"><tr><th>Reference</th><th>Degree</th><th>Institution</th><th>Conferral</th></tr></thead>
+            <tbody id="ownerCreds"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-semibold">Verification History</h3>
+        <div class="mt-3 small-muted">Past verification requests and status.</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

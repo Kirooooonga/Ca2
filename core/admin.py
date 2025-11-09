@@ -12,8 +12,7 @@ class OwnerProfileAdmin(admin.ModelAdmin):
         If you later add a real 'mobile_verified' field to OwnerProfile, remove this method
         and reference the model field instead.
         """
-        # If you track verification elsewhere, replace this logic accordingly.
-        # For now, return True if there's a mobile number present.
+       
         return bool(obj.mobile)
     mobile_verified.boolean = True
     mobile_verified.short_description = 'Mobile verified'
@@ -49,7 +48,6 @@ class AuditLogAdmin(admin.ModelAdmin):
     search_fields = ('action', 'details', 'user__username')
 
     def timestamp(self, obj):
-        # Mirror created_at; format as a string if you'd prefer.
         return obj.created_at
     timestamp.admin_order_field = 'created_at'
     timestamp.short_description = 'Timestamp'

@@ -1,14 +1,4 @@
-"""
-Consolidated core views: dashboard/home, owner flows, HR flows, and institution certificate
-management. This file is a single, self-contained replacement for the existing core/views.py.
 
-Notes:
-- Keeps send_otp_to_owner helper (console/email).
-- Tries to import government.Business optionally so the app can run before/after government app added.
-- HR flows support hr_business on VerificationRequest and restrict business selection/actions to staff.
-- Institution views render templates from the institution app (institution/...).
-- Dashboard/home collects role flags and quick lists for display.
-"""
 from datetime import timedelta
 import random
 
@@ -34,17 +24,11 @@ from .models import (
     OwnerProfile,
     VerificationRequest,
 )
-
-# optional import — government app may be absent in some setups
 try:
     from government.models import Business
 except Exception:
     Business = None
 
-
-# -------------------------
-# Helper: send OTP (dev)
-# -------------------------
 def send_otp_to_owner(owner: OwnerProfile, otp: str, request_obj: VerificationRequest):
     """
     Send OTP to owner. For development we use Django console/email backend.
@@ -60,13 +44,9 @@ def send_otp_to_owner(owner: OwnerProfile, otp: str, request_obj: VerificationRe
     recipient = [owner.email] if getattr(owner, "email", None) else []
     if recipient:
         send_mail(subject, message, getattr(settings, "DEFAULT_FROM_EMAIL", "no-reply@example.com"), recipient)
-    # Always print to console for development/demo
     print("DEBUG OTP SEND:", message)
 
 
-# -------------------------
-# Dashboard / Home
-# -------------------------
 def _user_roles(user):
     """
     Return a dict of boolean flags for roles: government, institution_staff, business_hr, owner, admin
@@ -130,9 +110,6 @@ def home(request):
     return render(request, "core/dashboard.html", context)
 
 
-# -------------------------
-# Owner flows
-# -------------------------
 def owner_profile(request):
     """
     Create / update owner profile (id_no, full_name, mobile, email)
@@ -189,9 +166,6 @@ def owner_confirm_otp(request):
     return render(request, "core/owner_confirm.html", {"form": form})
 
 
-# -------------------------
-# HR flows
-# -------------------------
 @login_required
 def hr_verify(request):
     """
@@ -203,8 +177,6 @@ def hr_verify(request):
         if form.is_valid():
             id_no = form.cleaned_data["id_no"]
             business = form.cleaned_data.get("business") if "business" in form.cleaned_data else None
-
-            # enforce staff membership for selected business
             if business and not (request.user.is_superuser or (Business is not None and business.staff.filter(pk=request.user.pk).exists())):
                 messages.error(request, "You are not authorized to act on behalf of that business.")
                 return render(request, "core/hr_verify.html", {"form": form})
@@ -224,12 +196,9 @@ def hr_verify(request):
                 otp=otp,
                 otp_expires_at=expires,
             )
-
-            # send OTP
             try:
                 send_otp_to_owner(owner, otp, vr)
             except Exception:
-                # fallback: print to console
                 print(f"DEBUG OTP: {otp} for ID {id_no} expires at {expires}")
 
             AuditLog.objects.create(user=request.user, action="requested_verification", details=f"Requested verification for {id_no} on behalf of {business}")
@@ -238,7 +207,6 @@ def hr_verify(request):
     else:
         form = HRVerifyForm(user=request.user)
 
-    # Show info if user isn't staff of any business and not superuser
     if Business is not None:
         user_businesses = Business.objects.filter(staff=request.user)
         if not request.user.is_superuser and not user_businesses.exists():
@@ -255,15 +223,12 @@ def hr_request_list(request):
     if request.user.is_superuser:
         qs = VerificationRequest.objects.order_by("-created_at")
     else:
-        # requests created by the user OR requests for businesses the user belongs to
         qs = VerificationRequest.objects.filter(hr_user=request.user).order_by("-created_at")
         if Business is not None:
-            # include requests for any business where user is staff
             business_pks = Business.objects.filter(staff=request.user).values_list("pk", flat=True)
             qs = VerificationRequest.objects.filter(hr_user=request.user) | VerificationRequest.objects.filter(hr_business__in=business_pks)
             qs = qs.order_by("-created_at")
 
-    # update pending -> expired if needed
     for v in qs:
         if v.status == VerificationRequest.STATUS_PENDING and v.is_expired():
             v.status = VerificationRequest.STATUS_EXPIRED
@@ -310,13 +275,8 @@ def hr_view_request(request, uuid):
         vr.save()
         AuditLog.objects.create(user=request.user, action="hr_viewed", details=f"HR viewed records for {vr.id_no} (request {vr.uuid})")
 
-    # render institution HR view template (keeps institution templates grouped)
     return render(request, "institution/hr_view_owner.html", {"vr": vr, "can_view": can_view, "certificates": certificates})
 
-
-# -------------------------
-# Institution certificate management
-# -------------------------
 def _user_is_institution_staff(user, institution):
     if user.is_superuser:
         return True

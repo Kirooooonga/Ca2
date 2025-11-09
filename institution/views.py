@@ -7,7 +7,6 @@ from django.utils import timezone
 from core.models import Institution, Certificate, OwnerProfile, VerificationRequest, AuditLog
 from .forms import CertificateForm
 
-# Helper: is user staff for institution
 def _user_is_institution_staff(user, institution):
     if user.is_superuser:
         return True
@@ -36,7 +35,6 @@ def institution_cert_create(request, inst_id):
         if form.is_valid():
             cert = form.save(commit=False)
             cert.institution = inst
-            # link owner profile when available
             try:
                 owner = OwnerProfile.objects.get(id_no=cert.owner_id_no)
                 cert.owner = owner
@@ -98,7 +96,6 @@ def hr_view_owner(request, uuid):
     The VerificationRequest must be confirmed by the owner (status == confirmed).
     """
     vr = get_object_or_404(VerificationRequest, uuid=uuid)
-    # only allow the requesting HR user (vr.hr_user) or superuser
     if not (request.user.is_superuser or (vr.hr_user and vr.hr_user.pk == request.user.pk)):
         return HttpResponseForbidden("You are not authorized to view this verification request.")
 

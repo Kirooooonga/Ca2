@@ -59,7 +59,6 @@ class VerificationRequest(models.Model):
 
     uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     hr_user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
-    # hr_business points to the government.Business model (nullable if not used)
     hr_business = models.ForeignKey('government.Business', on_delete=models.SET_NULL, null=True, blank=True, related_name='verification_requests')
     id_no = models.CharField(max_length=50, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -80,3 +79,18 @@ class VerificationRequest(models.Model):
 
     def __str__(self):
         return f"VR {self.uuid} for {self.id_no} ({self.status})"
+
+from django.utils import timezone
+from datetime import timedelta
+
+class OTP(models.Model):
+    email = models.EmailField()  
+    code = models.CharField(max_length=6)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_verified = models.BooleanField(default=False)
+
+    def is_expired(self):
+        return timezone.now() > self.created_at + timedelta(minutes=10) 
+
+    def __str__(self):
+        return f"{self.email} - {self.code}"
